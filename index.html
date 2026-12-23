@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triviota · Preguntas y curiosidades en español</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:white;background:#1039a7;font:1rem/1.5 system-ui,sans-serif}
+main{background:radial-gradient(ellipse at 29% 42%,#1981f4,transparent 65%),linear-gradient(125deg,#104ecf,#152798);min-height:77vh;display:grid;align-content:center;padding:clamp(36px,6vw,88px) 6vw}
+section,footer{width:min(1050px,100%);margin:auto}section{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:8%}
+img{display:block;width:min(78%,330px)}h1{font-size:clamp(2.4rem,4vw,3.8rem);line-height:1.04;letter-spacing:-.045em;margin:24px 0 16px;font-weight:950}strong{color:#ffdf49}p{margin:0 0 24px;font-size:1.15rem;max-width:43ch}
+a{color:inherit;text-underline-offset:4px}.cta,button{font:800 1.05rem system-ui;cursor:pointer;color:#112962;border-radius:16px;display:inline-block;padding:15px 23px}.cta{background:#ffdf49;box-shadow:0 5px #ef9720;text-decoration:none}.cta:hover{background:#ffef92}
+article{background:white;color:#112962;padding:clamp(22px,3vw,40px);border-radius:30px;box-shadow:0 10px 0 #accbff,0 24px 44px #07175155}
+small{font-weight:850;letter-spacing:.13em;color:#2053c8}h2{line-height:1.15;font-size:clamp(1.55rem,2.4vw,2rem);margin:16px 0 24px}
+button{display:flex;width:100%;align-items:center;gap:16px;background:#eff5ff;border:2px solid #d5e5ff;text-align:left;padding:10px 14px;margin:10px 0}
+b{background:#2053c8;color:white;border-radius:50%;width:36px;line-height:36px;text-align:center}button:hover,button:focus-visible{border-color:#2053c8}button.ok{background:#d9fae7;border-color:#14975c}button.retry{border-color:#dc6722}
+output{display:block;font-weight:700;font-size:.95rem;margin-top:18px;min-height:3em}
+footer{padding:30px 0;width:min(1050px,88%);color:#e0ebff;font-size:.95rem}nav{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;font-weight:700}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:42px;max-width:480px}img{width:205px}h1{font-size:2.35rem}p{font-size:1.05rem}main{padding-bottom:48px}}
+.cta{display:inline-flex;align-items:center;gap:12px;background:white;box-shadow:0 5px #abcaff;max-width:100%;padding:14px 18px}.cta:hover{background:#edf5ff}.cta svg{flex:none}
+</style>
+<main><section><div><img src="logo.png" alt="Triviota">
+<h1>¿Cuántas aciertas <strong>sin mirar la respuesta?</strong></h1>
+<p>En Triviota hacemos vídeos de preguntas en español sobre geografía, ciencia, animales y cultura general. Elige entre tres opciones y descubre una curiosidad con cada respuesta.</p>
+<a class="cta" href="https://www.youtube.com/@triviota"><svg aria-hidden="true" width="36" height="26" viewBox="0 0 36 26"><rect x="0" y=".5" width="36" height="25" rx="6" fill="#ff0033"/><path fill="white" d="M14.4 7.5 24 13l-9.6 5.5Z"/></svg>Ver Triviota en YouTube ↗</a></div>
+<article><small>PRUEBA UNA PREGUNTA</small>
+<h2>¿Qué planeta gira sobre sí mismo casi tumbado?</h2>
+<button><b>A</b> Marte</button><button><b>B</b> Urano</button><button><b>C</b> Júpiter</button>
+<output aria-live="polite">Elige una respuesta para comprobarlo.</output></article></section></main>
+<footer><span><em>Aplicación Triviota</em> · Usamos una herramienta de escritorio de uso interno para consultar el catálogo y las fechas de publicación del canal. Solo solicita permiso de lectura mediante Google.</span>
+<nav><a href="privacidad.html">Privacidad</a><a href="condiciones.html">Condiciones de uso</a></nav></footer>
+<script>
+const answers=document.querySelectorAll('button'),msg=document.querySelector('output');
+answers.forEach((btn,i)=>btn.onclick=()=>{
+if(i===1){btn.className='ok';msg.textContent='¡Correcto! El eje de Urano está inclinado unos 98 grados. Por eso gira casi de lado.';answers.forEach(a=>{a.disabled=true;if(a!==btn)a.className=''})}
+else{btn.className='retry';msg.textContent='Esa no es. ¡Prueba otra vez!'}
+})
+</script></html>
